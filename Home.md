@@ -8,7 +8,7 @@ Welcome to the realquantumstealth-text wiki!Quantumstealth is only the name of t
 
 对此，QuantumStealth团队郑重声明：本团队从未发布过任何涉及能通过游戏反作弊的软硬件，从未授权任何个人或第三方机构以本团队名义在网络平台售卖软硬件，也从未以任何形式宣传本团队的技术可以用于通过游戏反作弊。
 
-请广大用户仔细甄别信息来源，切勿轻信非官方渠道发布的信息，认准[官方论坛](https://discord.gg/qstealth)，避免轻信不实信息而遭受不必要的损失。
+请广大用户仔细甄别信息来源，切勿轻信非官方渠道发布的信息，认准[官方discord论坛](https://discord.gg/qstealth)，避免轻信不实信息而遭受不必要的损失。
 
 以下是本团队收集到的部分伪造、冒用本团队的名义销售软硬件的案例：
 
