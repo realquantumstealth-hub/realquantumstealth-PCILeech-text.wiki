@@ -64,7 +64,7 @@
 那我们想要进一步拓展这种无特征的USB盒子，将它更自然地“融入环境”应该怎么办呢？办法其实很直接：把它在主机面前的自我介绍改成大众模板。具体做法就是调整 VID、PID 和各类 USB 描述符，让它看起来像常见设备或中性厂商；比如沿用 Microsoft、Logitech 这类广泛分发的 HID 描述符组合，就不容易惹眼。
 
 <p align="center">
-   <img src="https://github.com/realquantumstealth-hub/realquantumstealth-images/blob/main/%E7%9B%92%E5%AD%907.webp" width="50%" />
+   <img src="https://github.com/realquantumstealth-hub/realquantumstealth-images/blob/main/%E7%9B%92%E5%AD%907.jpeg" width="50%" />
 </p>
 
 市面上一些套件本身就支持自定义 VID/PID（如 KMBox Net 有海量可选组合），挑个不突兀的 ID，系统日志里更像普通外设。如果能触达固件，直接刷入自定义描述符更干净；一旦有多套设备同时使用，给每套分配唯一 ID，能避免冲突也更利于后期维护。甚至你保持USB连接器在主机，在进行某心查挂的时候都不需要清理鼠标盒子的插拔痕迹。之前用其他的盒子都会留下其特征的USB插拔痕迹，而这种通过桥接的则没有。
@@ -74,7 +74,7 @@
 说完了如何拓展这个项目，我们来从反作弊和安全审计的角度，关注这套方案该如何反制。其一是 USB 指纹扫描：会核对 VID、PID 和描述符字符串，若接收器身份过于“泛化”或和厂商信息对不上，容易被标记。其二是多 HID 接口带来的异常：同机出现两套键鼠、用途表异常等都会增加关注度，虽然单凭这一点很难下结论。其三是主动 HID 探测：内核级检查可能尝试访问额外端点或特殊命令，同时观察上报的时序与频率，过于“机器化”的节奏容易暴露。其四是输入行为分析：通过轨迹与时序的统计特征来识别自动化，人的手势通常带有微小抖动和不一致，如果轨迹过于平滑、模式重复、点击间隔近乎恒定，风险就会上升，换人话说，就是检测你的曲线参数。
 
 <p align="center">
-   <img src="https://github.com/realquantumstealth-hub/realquantumstealth-images/blob/main/%E7%9B%92%E5%AD%908.webp" width="50%" />
+   <img src="https://github.com/realquantumstealth-hub/realquantumstealth-images/blob/main/%E7%9B%92%E5%AD%908.png" width="50%" />
 </p>
 
 归根到底，这种无线桥的思路就是把“真实身份”隔在桥的另一端，让主机只看到一个普通 HID 接收器，功能照常、身份隐藏。该方案仅涉及标准化的无线模块和通用飞线连接，请不要拿去作弊！请不要拿去作弊！请不要拿去作弊！
