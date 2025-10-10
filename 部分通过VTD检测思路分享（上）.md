@@ -6,6 +6,7 @@
 提前申明，本团队从未发布过任何涉及能通过游戏反作弊的软硬件，从未授权任何个人或第三方机构以本团队名义在网络平台售卖软硬件，也从未以任何形式宣传本团队的技术可以用于通过游戏反作弊，DC论坛中的任何行径均与本团队无关，我们只作学术性的技术分享。
 
 首先是回应昨天笔者在评论区回应读者的一个争议性言论，关于E某I新框架的具体情况。这里向E某I道歉，发言确实武断了，后续我们在复现Ept内存标记时，发现只有部分加密账号才会有这种情况，反作弊对于内存标记还在进行灰度测试，所以大规模的掉效果还没有出现。万一真的有通过其他途径绕过VT-d/IOMMU检测读取本机数据呢？所以在这里郑重道歉🖐️😭🖐️再也不乱说了。
+
 <p align="center">
   <img src="https://github.com/realquantumstealth-hub/realquantumstealth-images/blob/main/%E6%80%9D%E8%B7%AF%E4%B8%8A1.png" width="50%" />
 
@@ -15,12 +16,14 @@
   <img src="https://github.com/realquantumstealth-hub/realquantumstealth-images/blob/main/%E6%80%9D%E8%B7%AF%E4%B8%8A2.webp" width="50%" />
 2025年5月3日 Logo落地聊天记录
 基于主板侧对内存进行“旁路采集”的思路，对应学术界常见的 HMTT（Hybrid Memory Trace Tool） 等 DIMM-snooping 方案。从理论机理上，它能在内存条与内存控制器之间捕获访问轨迹，用于研究与性能分析；但从工程与产业角度，HMTT 属于学术原型/研究平台，缺乏可规模供货的商业化生态与作弊所需的软件土壤，因此并不现实作为商业化作弊途径。
+
 <p align="center">
   <img src="https://github.com/realquantumstealth-hub/realquantumstealth-images/blob/main/%E6%80%9D%E8%B7%AF%E4%B8%8B%E9%85%8D%E5%9B%BE1.jpeg" width="50%" />
 
 更关键的是，这类“总线侧监听”并非绕过“内存加密”的方法：当前主流平台提供 AMD SME/SEV 与 Intel TME/MKTME/TME-MK 等硬件级内存加密能力，当这些能力被启用时，内存控制器会对写入DRAM的数据加密、读出时解密，因此 DIMM 总线侧只能看到密文，并不能直接获取可用明文数据。
 
 >https://zhuanlan.zhihu.com/p/429055957
+
 >Intel TME和AMD SME相关科普
 
 <p align="center">
