@@ -16,7 +16,7 @@ Welcome to the realquantumstealth-text wiki!
   <img src="https://github.com/realquantumstealth-hub/realquantumstealth-images/blob/main/HOME2.webp" width="50%" />
 </p>
 
-以所谓的“Zerolink二代全息量子隐藏”为首的 ，用AI生产的劣质文案加上意义不明的拉踩，进行违法活动，文章中诸多漏洞就不在此一一赘述。
+以所谓的“**Zerolink二代全息量子隐藏**”为首的 ，用AI生产的劣质文案加上意义不明的拉踩，进行违法活动，文章中诸多漏洞就不在此一一赘述。
 
 <p align="center">
   <img src="https://github.com/realquantumstealth-hub/realquantumstealth-images/blob/main/HOME3.webp" width="50%" />
