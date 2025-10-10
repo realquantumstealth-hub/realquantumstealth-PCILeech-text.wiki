@@ -14,7 +14,9 @@
 
 <p align="center">
   <img src="https://github.com/realquantumstealth-hub/realquantumstealth-images/blob/main/%E6%80%9D%E8%B7%AF%E4%B8%8A2.webp" width="50%" />
+
 2025年5月3日 Logo落地聊天记录
+
 基于主板侧对内存进行“旁路采集”的思路，对应学术界常见的 HMTT（Hybrid Memory Trace Tool） 等 DIMM-snooping 方案。从理论机理上，它能在内存条与内存控制器之间捕获访问轨迹，用于研究与性能分析；但从工程与产业角度，HMTT 属于学术原型/研究平台，缺乏可规模供货的商业化生态与作弊所需的软件土壤，因此并不现实作为商业化作弊途径。
 
 <p align="center">
