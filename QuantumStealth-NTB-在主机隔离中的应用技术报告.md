@@ -1,6 +1,10 @@
+<p align="center">
+  <img src="https://github.com/realquantumstealth-hub/realquantumstealth-images/blob/main/NTB%E5%B0%81%E9%9D%A2.jpeg" width="100%" />
+</p>
+
 ## 各位用户和合作伙伴：
 
-我们是 QuantumStealth 团队，长期专注于高性能 DMA 技术与系统安全防护领域的研究。近期 PCIe 非透明桥（Non-Transparent Bridge, NTB）技术因其卓越的设备隔离能力与数据隐匿潜力，引起了我们极大的兴趣。本文将详细介绍 NTB 技术原理与应用场景，着重阐述 NTB 在 DMA 隐匿与安全隔离领域的优势，并分享团队最新的研究成果与实验验证。
+我们是 QuantumStealth 团队，长期专注于高性能 DMA 技术与系统安全防护领域的研究。近期 PCIe 非透明桥（Non-Transparent Bridge, NTB）技术因其卓越的设备隔离能力与数据隐匿潜力，引起了我们极大的兴趣。本文将详细介绍 NTB 技术原理与应用场景，着重阐述 NTB 在 DMA 隐匿与安全隔离领域的优势，并分享团队最新的研究成果与实验验证。
 
 ---
 
@@ -36,7 +40,7 @@ PCIe 配置空间静默技术仅是简单拒绝或伪造响应，但设备仍然
 - 极限缩短PCIe暴露窗口：QuantumStealth ACPI 方案在系统冷启动阶段迅速完成 ACPI 修改后即刻进入静默状态，在后续运行过程中再无额外的 PCIe 总线事务产生，链路级事务的暴露时间窗口极短。即便通过物理 PCIe 协议分析仪进行侦测，捕获的时间窗口也极为有限，实际安全风险远低于配置空间静默方案。
 - 软件级零侦测风险：由于设备彻底未在系统注册，普通安全工具、操作系统 API、设备管理器及 PCI 扫描工具根本无法发现其存在。
 
-### QuantumStealth NTB 隐匿方案（最新架构）：
+### QuantumStealth NTB 隐匿方案 ：
 
 - **PCIe 总线的物理级完全隔离**：NTB 方案直接通过 PCIe 非透明桥机制，将主机与 DMA 设备划分为两个隔离的 PCIe 域，主机无法跨域枚举设备，从根本上完全规避了 PCIe 总线扫描和侧信道分析问题。
 - **无任何固件篡改，安全稳健性高**：NTB 隐匿方案基于标准 PCIe 交换芯片（如 PLX8748）的硬件特性实现，不涉及主机固件修改或注入操作，避免了兼容性与稳定性风险。
@@ -72,6 +76,10 @@ QuantumStealth NTB 隐匿方案核心机制在于使用 PCIe 非透明桥 (NTB, 
 - DMA设备：Xilinx XC7A75T FPGA 开发板
 - 交换芯片：PLX PEX8749 PCIe 交换机芯片
 
+<p align="center">
+  <img src="https://github.com/realquantumstealth-hub/realquantumstealth-images/blob/main/NTB1.png" width="50%" />
+</p>
+
 **DMA 测试端（PC2）**
 - 测试工具：PCIEECH-DMA 测试工具包（负责执行 DMA 数据读取）
 - 操作系统：Windows 10 22H2（无特殊修改）
@@ -92,15 +100,39 @@ QuantumStealth NTB 架构的核心是利用 PLX PEX8749 PCIe 交换芯片实现 
 
 通过开启 NTB 功能，两个 PCIe 域之间物理隔离，主机根复合体 (Root Complex) 无法跨越 NTB 边界枚举到 FPGA 设备，从主机视角看，这一端 PCIe 总线完全不存在任何挂载设备。
 
+<p align="center">
+  <img src="https://github.com/realquantumstealth-hub/realquantumstealth-images/blob/main/NTB2.png" width="50%" />
+</p>
+
 ---
 
 ### 3、NTB 地址映射 (ATU) 配置步骤（管理端 PC3）：
 
 ATU 地址转换单元(Address Translation Unit) 配置由树莓派控制端 (PC3) 执行，具体流程为：
 
-1. **初始化 PCIe 域划分**：树莓派使用定制脚本通过 I2C/SPI接口初始化 PLX8749。
-2. **配置芯片寄存器，将 PCIe 交换机物理端口划分为两域（主机域与设备域），并启用 NTB 功能**。
-3. **配置主机侧 NTB BAR（内存窗口）**：在主机侧 (PC1) 的 NTB 端点设备上配置 BAR 寄存器，定义一段64位连续 PCIe 地址窗口（例如 BAR0），供主机访问 FPGA 内存缓冲区。
+#### 3.1. 初始化 PCIe 域划分 
+
+    ◦ 树莓派使用定制脚本通过 I2C/SPI接口初始化 PLX8749。 
+
+    ◦ 配置芯片寄存器，将 PCIe 交换机物理端口划分为两域（主机域与设备域），并启用 NTB 功能。 
+
+#### 3.2. 配置主机侧 NTB BAR（内存窗口） 
+
+    ◦ 在主机侧 (PC1) 的 NTB 端点设备上配置 BAR 寄存器，定义一段64位连续 PCIe 地址窗口（例如 BAR0），供主机访问 FPGA 内存缓冲区。 
+
+    ◦ 例如：主机 PCIe 地址空间 ` 0xC0000000~0xC00FFFFF`  (1MB 窗口) 映射到设备侧 FPGA 上特定的 DDR 缓冲区基址。
+ 
+<p align="center">
+  <img src="https://github.com/realquantumstealth-hub/realquantumstealth-images/blob/main/NTB3.jpeg" width="50%" />
+</p>
+
+3. 配置设备侧 ATU 映射（NTB DMA设备） 
+    ◦ 树莓派在 PLX8749 设备域一侧配置地址翻译单元 (ATU)，建立从主机 NTB BAR 地址到 FPGA 缓冲区物理地址的映射关系。 
+    ◦ FPGA DMA 控制器的物理缓冲区地址（例如`_0x40000000`起始的1MB物理地址空间）被映射到主机 NTB BAR 中定义的 PCIe 地址区间。 
+
+<p align="center">
+  <img src="https://github.com/realquantumstealth-hub/realquantumstealth-images/blob/main/NTB4.png" width="50%" />
+</p>
 
 ---
 
@@ -116,15 +148,50 @@ ATU 地址转换单元(Address Translation Unit) 配置由树莓派控制端 (PC
 
 ---
 
-## 五、小结
+### 5、实际测试结果与验证方法：
+
+本架构经过 QuantumStealth 团队严格实验验证：
+
+• FPGA DMA 控制器（PC2）使用 PCIEECH-DMA 工具套件成功读取了主机端（PC1）Windows 10 系统运行时的内存数据，包括内核空间与用户态内存。 
+
+• 测试过程主机端未安装任何特殊驱动、未对操作系统做任何篡改。 
+
+• PC1 使用的各种主流安全监测软件（高级PCIe检测工具如 HWiNFO、ARBOR、专业PCIe分析仪等）均未能检测到 DMA 设备的 PCIe 总线事务或设备存在迹象,仅能扫描到PLX PEX8749 PCIe 交换机的NTB端口。 
+
+• 充分证明 QuantumStealth NTB 架构方案在安全隐匿、抗检测能力、跨平台适配能力方面均达到设计预期。 
+
+ <p align="center">
+  <img src="https://github.com/realquantumstealth-hub/realquantumstealth-images/blob/main/NTB5.png" width="50%" />
+</p>
+
+<p align="center">
+  <img src="https://github.com/realquantumstealth-hub/realquantumstealth-images/blob/main/NTB6.png" width="50%" />
+</p>
+
+<p align="center">
+  <img src="https://github.com/realquantumstealth-hub/realquantumstealth-images/blob/main/NTB7.jpeg" width="50%" />
+</p>
+
+---
+### 6、小结：
 
 QuantumStealth NTB 架构依托 PLX8749 PCIe 交换芯片的非透明桥（NTB）特性，通过『魔改』树莓派精确的 ATU 地址映射与 PCIe 总线域划分，实现了：
 
-- 物理级别的 PCIe 总线域隔离；
-- 可靠的数据通信链路；
-- 极高的隐匿性与抗检测性。
+• 物理级别的PCIe总线域隔离 ，从根本上阻止主机枚举 DMA 设备； 
 
----
+• 可靠的数据通信链路 ，利用 ATU 地址映射确保 DMA 数据高效、透明地在隔离域之间传输； 
+
+• 极高的隐匿性与抗检测性 ，确保主机端的安全监控软件和工具难以察觉任何异常访问与设备存在迹象。 
+
+尽管 QuantumStealth NTB 架构具备显著优势，但当前方案仍存在一些明显局限：
+
+• 部署成本较高 ： 方案依赖于 PLX8749 等高端 PCIe 交换芯片，搭配 FPGA 开发板以及额外的嵌入式控制器（如『魔改』树莓派），整体硬件成本远高于传统 PCIe DMA 直连方案。 
+
+• 配置复杂、技术门槛高 ： NTB 地址映射、PCIe 域划分和跨域通信配置需要深入的 PCIe 底层专业知识，非专业工程师很难独立完成；部署过程中还可能涉及反复调试、调整与优化，过程繁琐且容易出错。 
+
+• 需现场定制部署 ： 由于系统拓扑复杂，每次部署均需 QuantumStealth 团队专业人员现场针对客户主机、设备与特定需求进行个性化适配和调试，暂不具备规模化自动化部署能力。 
+
+综合而言，尽管 NTB 方案技术优势突出，但短期内更适合预算充足、具备高安全需求的特定高端客户或敏感领域用户，而对成本敏感或期望快速部署的场景仍需审慎评估。QuantumStealth 团队也正积极探索方案的简化与成本优化，期待未来更大范围地推广与应用。
 
 ## 六、免责声明
 
@@ -134,9 +201,12 @@ QuantumStealth 团队郑重声明：
 
 QuantumStealth 团队不对外提供违规用途的技术支持。本文仅供技术交流和学术研究之用，不构成对具体实施效果的承诺或保证。
 
+我们坚信，技术的价值在于为用户创造安全、可靠的使用体验。QuantumStealth 团队将继续秉承严谨的研发态度，推动安全技术的合规、健康发展。
+
 ---
 
 感谢您对 QuantumStealth 团队的关注和支持。如您对报告内容或我们的技术方案感兴趣，欢迎随时联系我们，我们期待与您共同探索更多安全与隐匿技术的创新方案！
 
 **QuantumStealth 技术团队**  
+
 2025年7月26日
