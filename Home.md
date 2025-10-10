@@ -1,6 +1,6 @@
-Welcome to the realquantumstealth-text wiki!
+Welcome to the realquantumstealth-text wiki!Quantumstealth is only the name of the team, not any type of firmware, and any product of the team shall not be used for cheating.
 
-欢迎访问全息隐藏工作室的维基，欢迎读者朋友阅读学习！全息隐藏只是
+欢迎访问全息隐藏工作室的维基，欢迎读者朋友阅读学习！Quantumstealth仅且是本团队名称，不是任何固件的种类，不得将本团队的任何产品用于作弊。
 
 自2025年5月以来，本团队陆续发现有不法分子伪造、冒用本团队的名义，部分技术在抖音、快手、QQ群等平台上实施涉嫌违法犯罪的行为。得知以上情况后，本团队高度重视，并迅速展开内部排查。经核查，上述涉嫌违法犯罪的行为与本团队无关。
 
