@@ -8,7 +8,9 @@
 ---
 
 # QuantumStealth-acpi原理详解
-acpi攻击利用一个恶意的PCIe DMA设备（如定制固件的DMA插卡），在固件完成设备枚举后立即发起内存写操作，直接修改系统的ACPI IOMMU表格。以Intel平台为例，UEFI固件加载完成时会安装并公布DMAR表，表中DRHD条目与DEVICE_SCOPE字段定义了各DMA Remapping单元对应的PCI设备。acpi通过DMA写内存，删除或清零DMAR表中目标设备的映射条目，使操作系统在启动时根本不知该设备存在。根据Intel VT-d规范，如果PCI设备未在DMAR中声明，其DMA映射表项将默认为无效；相应地，操作系统对该设备既不加载驱动，也不创建DMA映射。已有研究者也指出，只要在UEFI阶段损坏DMAR表，就可关闭VT-d的保护，而系统仍可正常启动。acpi正是利用这一特性，在UEFI引导后、OS内核加载前完成攻击：此阶段内存和ACPI表已就绪但OS尚未介入，DMA设备可无障碍地修改DMAR（或对于AMD平台的IVRS）结构，从而从根本上抹除目标外设在系统中的映射信息。
+acpi攻击利用一个恶意的PCIe DMA设备（如定制固件的DMA插卡），在固件完成设备枚举后立即发起内存写操作，直接修改系统的ACPI IOMMU表格。以Intel平台为例，UEFI固件加载完成时会安装并公布DMAR表，表中DRHD条目与DEVICE_SCOPE字段定义了各DMA Remapping单元对应的PCI设备。acpi通过DMA写内存，删除或清零DMAR表中目标设备的映射条目，使操作系统在启动时根本不知该设备存在。
+
+根据Intel VT-d规范，如果PCI设备未在DMAR中声明，其DMA映射表项将默认为无效；相应地，操作系统对该设备既不加载驱动，也不创建DMA映射。已有研究者也指出，只要在UEFI阶段损坏DMAR表，就可关闭VT-d的保护，而系统仍可正常启动。acpi正是利用这一特性，在UEFI引导后、OS内核加载前完成攻击：此阶段内存和ACPI表已就绪但OS尚未介入，DMA设备可无障碍地修改DMAR（或对于AMD平台的IVRS）结构，从而从根本上抹除目标外设在系统中的映射信息。
 
 <p align="center">
   <img src="https://github.com/realquantumstealth-hub/realquantumstealth-images/blob/main/acpi1.png" width="100%" />
@@ -60,6 +62,7 @@ acpi攻击利用一个恶意的PCIe DMA设备（如定制固件的DMA插卡）�
 
 # 当前限制与兼容性说明
 • IOMMU/VTD支持：  目前acpi方案假定BIOS已关闭DMA重映射功能（VT-d/IOMMU）。正如研究所述，如果系统在启动时启用了IOMMU保护且DMAR表被破坏，系统可能无法正常启动。因此，如果你要进行正常的测速，acpi要求首先在BIOS中关闭相关IOMMU功能，否则DMA卡将无法修改ACPI表，或者打开IOMMU功能，关闭DMA保护。 
+
 • 安全启动与虚拟化兼容性：  由于acpi仅对运行时内存中的ACPI表进行修改，不改变固件签名或操作系统核心设置，因此不会影响Secure Boot、Intel VT-x或Windows HVCI等安全特性。Intel官方指出，启用UEFI Secure Boot时UEFI DXE阶段会验证固件签名；acpi攻击没有修改任何签名映像，因此与这些硬件安全机制完全兼容，系统可在启用Secure Boot/VTX/HVCI的模式下正常运行。 
 
 Quantumstealth团队
