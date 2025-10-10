@@ -161,15 +161,15 @@ ATU 地址转换单元(Address Translation Unit) 配置由树莓派控制端 (PC
 • 充分证明 QuantumStealth NTB 架构方案在安全隐匿、抗检测能力、跨平台适配能力方面均达到设计预期。 
 
  <p align="center">
-  <img src="https://github.com/realquantumstealth-hub/realquantumstealth-images/blob/main/NTB5.png" width="50%" />
+  <img src="https://github.com/realquantumstealth-hub/realquantumstealth-images/blob/main/NTB5.png" width="100%" />
 </p>
 
 <p align="center">
-  <img src="https://github.com/realquantumstealth-hub/realquantumstealth-images/blob/main/NTB6.png" width="50%" />
+  <img src="https://github.com/realquantumstealth-hub/realquantumstealth-images/blob/main/NTB6.png" width="100%" />
 </p>
 
 <p align="center">
-  <img src="https://github.com/realquantumstealth-hub/realquantumstealth-images/blob/main/NTB7.jpeg" width="50%" />
+  <img src="https://github.com/realquantumstealth-hub/realquantumstealth-images/blob/main/NTB7.jpeg" width="100%" />
 </p>
 
 ---
