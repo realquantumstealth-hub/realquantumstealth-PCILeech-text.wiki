@@ -5,7 +5,7 @@
 随着VT-d/IOMMU检测的广泛应用，越来越多的不法商家将目光投向了狼头最新的开源项目LeechAgent，也就是大家常说的双机转换。本文将结合狼头项目的实际情况，并附上笔者自身的观点，深入探讨双机转换的部署方法以及反作弊如何进行双机转换的检测。希望通过这篇文章，读者可以获得更清晰的认识，避免被人用一个开源项目包装的内存产品所欺骗。
 
 <p align="center">
-  <img src="https://github.com/realquantumstealth-hub/realquantumstealth-images/blob/main/%E5%8F%8C%E5%87%BB%E8%BD%AC%E6%8D%A21.png" width="50%" />
+  <img src="https://github.com/realquantumstealth-hub/realquantumstealth-images/blob/main/%E5%8F%8C%E5%87%BB%E8%BD%AC%E6%8D%A21.png" width="100%" />
 </p>
 
 提前申明，本团队从未发布过任何涉及能通过游戏反作弊的软硬件，从未授权任何个人或第三方机构以本团队名义在网络平台售卖软硬件，也从未以任何形式宣传本团队的技术可以用于通过游戏反作弊，DC论坛中的任何行径均与本团队无关，我们只作学术性的技术分享。
@@ -183,7 +183,7 @@ PCILeech 支持多种内存转储文件格式，如 RAW 或 EWF。可以通�
 说完了双机转换，这里再说一下，宣传依靠副机过VT-d/IOMMU检测的这些软件。然而，这种仿佛软件只在副机运行，通过pcileech传输就万事大吉的说法存在严重误导。
 
 <p align="center">
-  <img src="https://github.com/realquantumstealth-hub/realquantumstealth-images/blob/main/%E5%8F%8C%E5%87%BB%E8%BD%AC%E6%8D%A22.jpeg" width="50%" />
+  <img src="https://github.com/realquantumstealth-hub/realquantumstealth-images/blob/main/%E5%8F%8C%E5%87%BB%E8%BD%AC%E6%8D%A22.jpeg" width="25%" />
 </p>
 
 首先，反作弊系统并不仅仅依赖 VT-d / IOMMU 检测来保护内存。虽然 VT-d / IOMMU 确实能够限制外部设备直接访问主机内存，但反作弊系统的监控不仅限于硬件层面的防护。它还使用内存完整性扫描、内存数据分析、进程行为监控和驱动程序检测等多层次的方式进行防护。因此，即使副机通过 PCILeech 等工具对主机内存进行篡改，反作弊系统依然能够通过实时监控内存内容和进程行为来发现异常，难以完全绕过这些软件层面的监控。
