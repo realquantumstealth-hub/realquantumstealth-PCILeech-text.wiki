@@ -7,7 +7,7 @@
 acpi攻击利用一个恶意的PCIe DMA设备（如定制固件的DMA插卡），在固件完成设备枚举后立即发起内存写操作，直接修改系统的ACPI IOMMU表格。以Intel平台为例，UEFI固件加载完成时会安装并公布DMAR表，表中DRHD条目与DEVICE_SCOPE字段定义了各DMA Remapping单元对应的PCI设备。acpi通过DMA写内存，删除或清零DMAR表中目标设备的映射条目，使操作系统在启动时根本不知该设备存在。根据Intel VT-d规范，如果PCI设备未在DMAR中声明，其DMA映射表项将默认为无效；相应地，操作系统对该设备既不加载驱动，也不创建DMA映射。已有研究者也指出，只要在UEFI阶段损坏DMAR表，就可关闭VT-d的保护，而系统仍可正常启动。acpi正是利用这一特性，在UEFI引导后、OS内核加载前完成攻击：此阶段内存和ACPI表已就绪但OS尚未介入，DMA设备可无障碍地修改DMAR（或对于AMD平台的IVRS）结构，从而从根本上抹除目标外设在系统中的映射信息。
 
 <p align="center">
-  <img src="https://github.com/realquantumstealth-hub/realquantumstealth-images/blob/main/acpi1.png" width="50%" />
+  <img src="https://github.com/realquantumstealth-hub/realquantumstealth-images/blob/main/acpi1.png" width="100%" />
 </p>
 
 # 多维隐匿优势解析
@@ -17,7 +17,7 @@ acpi攻击利用一个恶意的PCIe DMA设备（如定制固件的DMA插卡）�
 • DMAR/IVRS表级“结构性抹除”：  acpi直接从ACPI层面抹掉设备关联条目，相当于对DMAR/IVRS表做结构性清除。对于Intel平台，这意味着对应DRHD的DEVICE_SCOPE字段移除；对于AMD平台，同理移除IVRS表中的设备信息。表中无记录即代表设备在IOMMU视角下“不存在”，也就无法执行任何DMA。 
 
 <p align="center">
-  <img src="https://github.com/realquantumstealth-hub/realquantumstealth-images/blob/main/acpi2.png" width="50%" />
+  <img src="https://github.com/realquantumstealth-hub/realquantumstealth-images/blob/main/acpi2.png" width="100%" />
 </p>
 
 • 无需驱动/无设备句柄/无Syscall触发：  攻击发生在操作系统加载前，因此OS完全不知目标设备存在，不会为其加载任何驱动或分配设备句柄。这意味着系统调用级别也不会产生任何与该设备相关的交互；即便存在恶意软件，也无法通过常规API检测到或访问该设备。 
@@ -25,26 +25,26 @@ acpi攻击利用一个恶意的PCIe DMA设备（如定制固件的DMA插卡）�
 • 常用工具检测结果空白：  由于设备被“移除”，常见的硬件扫描或诊断工具均无法探测到它。比如使用 acpidump 查看ACPI表、使用HWiNFO或Windows设备管理器查询PCI设备，都只会列出固件报告的合法设备信息，目标设备完全“隐形”，结果一片空白。此时，工具（如ARBOR、HWiNFO）所读到的系统拓扑中不会出现任何异常硬件。 
 
 <p align="center">
-  <img src="https://github.com/realquantumstealth-hub/realquantumstealth-images/blob/main/acpi3.jpeg" width="50%" />
+  <img src="https://github.com/realquantumstealth-hub/realquantumstealth-images/blob/main/acpi3.jpeg" width="100%" />
 </p>
 
 <p align="center">
-  <img src="https://github.com/realquantumstealth-hub/realquantumstealth-images/blob/main/acpi4.jpeg" width="50%" />
+  <img src="https://github.com/realquantumstealth-hub/realquantumstealth-images/blob/main/acpi4.jpeg" width="100%" />
 </p>
 
 • 冷启动一次介入兼容SecureBoot/VTX/HVCI：  acpi攻击仅在系统冷启动时执行一次，并在操作系统加载前完成所有篡改，运行时无任何痕迹留下。同时，攻击不修改固件映像或加载不签名代码，因此与UEFI Secure Boot、CPU虚拟化（Intel VT-x）及Windows的HVCI（Hypervisor Code Integrity）等安全机制完全兼容。正如Intel文档所述，启用Secure Boot时UEFI DXE阶段会验证固件签名，acpi仅在内存中修改ACPI表，不破坏签名或固件结构，因此不会触发安全检查。 
 
 # 技术架构简述
 
-## 1. Boot阶段：  系统固件完成自检和PCIe枚举，并安装ACPI表（包括DMAR/IVRS），准备加载操作系统。 
+1. Boot阶段：  系统固件完成自检和PCIe枚举，并安装ACPI表（包括DMAR/IVRS），准备加载操作系统。 
 
-## 2. DMA突入：  恶意DMA卡在UEFI固件执行结束后立即介入PCIe总线，通过Bus Master方式向系统内存发起写操作。 
+2. DMA突入：  恶意DMA卡在UEFI固件执行结束后立即介入PCIe总线，通过Bus Master方式向系统内存发起写操作。 
 
-## 3. ACPI表修改：  DMA卡将目标设备在DMAR/IVRS表中的条目删除或清零，即时篡改内存中的ACPI表数据。 
+3. ACPI表修改：  DMA卡将目标设备在DMAR/IVRS表中的条目删除或清零，即时篡改内存中的ACPI表数据。 
 
-## 4. OS加载阶段：  操作系统启动时读取被修改的ACPI表，由于目标设备信息已被抹除，系统不会识别或初始化该设备。 
+4. OS加载阶段：  操作系统启动时读取被修改的ACPI表，由于目标设备信息已被抹除，系统不会识别或初始化该设备。 
 
-## 5. 用户层：  目标设备在OS中无任何驱动和句柄，应用程序和管理工具均无法感知其存在，从而实现设备的全局隐匿。 
+5. 用户层：  目标设备在OS中无任何驱动和句柄，应用程序和管理工具均无法感知其存在，从而实现设备的全局隐匿。 
 
 # 实验平台与验证工具
 
