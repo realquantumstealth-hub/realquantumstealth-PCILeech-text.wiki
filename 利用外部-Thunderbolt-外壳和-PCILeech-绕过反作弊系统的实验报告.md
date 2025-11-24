@@ -27,6 +27,9 @@
 ### 方法
 实验设置采用“中间人 (MITM)”架构，利用 Thunderbolt 封装 PCIe 流量。数据路径：Rogue FPGA → 外壳控制器 → Thunderbolt 连接 → Alpine Ridge 控制器 → PCH → CPU。
 
+<img width="1692" height="339" alt="fb2cbcac2212edb33fe51321c1fb9feb" src="https://github.com/user-attachments/assets/62673b93-e041-404f-8ba6-9c2e7cc4a269" />
+
+
 #### 步骤
 1. **硬件组装**：
    - 将 FPGA 板连接到带外部电源的 M.2 到 PCIe 适配器。
