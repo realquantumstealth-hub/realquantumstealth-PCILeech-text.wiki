@@ -1,0 +1,1 @@
+本文采用的研究路径与我方研究一致，故直接采用，原帖地址如下：https://www.unknowncheats.me/forum/anti-cheat-bypass/702960-anti-cheats-bypass-using-external-thunderbolt-enclosure-pcileech-vgk-faceit.html
