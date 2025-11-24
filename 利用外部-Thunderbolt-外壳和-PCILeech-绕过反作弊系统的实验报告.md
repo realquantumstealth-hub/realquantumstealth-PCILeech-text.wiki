@@ -90,3 +90,5 @@ Thunderbolt 的 PCIe 封装和热插拔特性是核心漏洞：反作弊软件�
 ## 结论
 
 本实验证实，利用外部 Thunderbolt NVMe 外壳和 PCILeech 的硬件方法有效绕过反作弊预防机制，提供低成本（约 90 美元）DMA 访问途径。尽管存在固件检测风险，该技术在热插拔场景下表现出色，适用于 FACEIT 和 VGK 等平台。研究者应优先确保设备休眠状态，以最小化封禁风险。该方法突显了 Thunderbolt 安全设计的潜在缺陷，呼吁反作弊开发者加强桥接器级防护。
+
+本文采用的研究路径与我方研究一致，故直接采用，原帖地址如下：https://www.unknowncheats.me/forum/anti-cheat-bypass/702960-anti-cheats-bypass-using-external-thunderbolt-enclosure-pcileech-vgk-faceit.html
